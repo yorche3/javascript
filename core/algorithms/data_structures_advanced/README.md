@@ -153,7 +153,7 @@ Ran all test suites.
 | `graph.addVertex(label)` | `number → boolean` | `O(V)` | Registra vértice si no existe; devuelve `true` (idempotente). Conserva adyacencias existentes. / Registers vertex if absent; returns `true` (idempotent). Preserves existing adjacencies. |
 | `graph.addEdge(u, v)` | `number, number → boolean` | `O(V + d(u))` | Requiere extremos existentes; devuelve `false` si alguno falta, `true` en éxito (incluye aristas duplicadas y bucles). / Requires existing endpoints; returns `false` if either missing, `true` on success (includes duplicate edges and self-loops). |
 | `graph.hasEdge(u, v)` | `number, number → boolean` | `O(V + d(u))` | Comprueba arista dirigida; `false` si no existe o falta algún extremo. / Checks directed edge; `false` if absent or either endpoint missing. |
-| `graph.getNeighbors(u)` | `number → number[] \| null` | `O(V + d(u) log d(u))` | Devuelve copia independiente ordenada de vecinos; `null` si `u` no existe, `[]` si está aislado. / Returns independent sorted copy of neighbors; `null` if `u` is missing, `[]` if isolated. |
+| `graph.getNeighbors(u)` | `number → number[] \| null` | `O(V + d(u))` | Devuelve copia independiente de la adyacencia, que se mantiene ascendente por inserción manual; `null` si `u` no existe, `[]` si está aislado. / Returns independent sorted copy of neighbors; `null` if `u` is missing, `[]` if isolated. |
 | `graph.isEmpty` | `→ boolean` | `O(1)` | Getter (`is_empty`). Comprueba si `#vertexCount === 0`. / Getter (`is_empty`). Checks if `#vertexCount === 0`. |
 | `graph.vertexCount` | `→ number` | `O(1)` | Getter (`vertex_count`). Cantidad de vértices explícitos registrados. / Getter (`vertex_count`). Number of explicit registered vertices. |
 | `graph.edgeCount` | `→ number` | `O(1)` | Getter (`edge_count`). Cantidad de aristas dirigidas distintas. / Getter (`edge_count`). Number of distinct directed edges. |
@@ -248,13 +248,13 @@ Ran all test suites.
 - **Jerarquía y herencia:** `Node` declara `#value` y su getter `value`. Tanto `TreeNode` como `GraphNode` heredan de `Node` llamando a `super(value)` / `super(label)`.
 - **Árbol Binario de Búsqueda:** `BinaryTree` implementa inserción y búsqueda de forma iterativa, manteniendo la invariante de menores a la izquierda y mayores a la derecha. Los duplicados retornan `true` sin alterar el tamaño ni duplicar nodos en el árbol.
 - **Registro canónico de vértices:** `Graph` no utiliza mapas ni objetos para indexar vértices; mantiene un puntero enlazado `#vertices` que se recorre linealmente en `O(V)` mediante `#findVertex(label)`.
-- **Aislamiento de vecinos:** `getNeighbors` devuelve una copia ordenada independiente (`[...vertexU.neighbors].sort((a, b) => a - b)`), garantizando que mutaciones externas en el array devuelto no afecten la estructura interna del grafo.
+- **Aislamiento de vecinos:** `getNeighbors` devuelve una copia independiente (`[...vertexU.neighbors]`) de una adyacencia que ya se mantiene ascendente por **inserción manual** (`insertNeighbor`), sin `sort` ni `includes`: la búsqueda del vecino repetido se hace con `hasNeighbor`, recorriendo el array elemento a elemento.
 
 **EN:**
 - **Hierarchy and inheritance:** `Node` declares `#value` and its `value` getter. Both `TreeNode` and `GraphNode` inherit from `Node` calling `super(value)` / `super(label)`.
 - **Binary Search Tree:** `BinaryTree` implements insertion and lookup iteratively, preserving the invariant of smaller values to the left and larger to the right. Duplicates return `true` without altering size or duplicating nodes in the tree.
 - **Canonical vertex registry:** `Graph` does not use maps or objects to index vertices; it maintains a linked `#vertices` pointer traversed linearly in `O(V)` via `#findVertex(label)`.
-- **Neighbor isolation:** `getNeighbors` returns an independent sorted copy (`[...vertexU.neighbors].sort((a, b) => a - b)`), ensuring that external mutations on the returned array do not affect internal graph state.
+- **Neighbor isolation:** `getNeighbors` returns an independent copy (`[...vertexU.neighbors]`) of an adjacency already kept ascending by **manual insertion** (`insertNeighbor`), with no `sort` and no `includes`: the duplicate lookup runs through `hasNeighbor`, scanning the array element by element.
 
 ---
 
