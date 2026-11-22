@@ -9,6 +9,25 @@ class GraphNode extends Node {
     }
 }
 
+// Manual lookup: the adjacency is walked element by element.
+const hasNeighbor = (neighbors, label) => {
+    for (let index = 0; index < neighbors.length; index++) {
+        if (neighbors[index] === label) {
+            return true;
+        }
+    }
+    return false;
+};
+
+// Sorted insertion without duplicates: the position is found by hand, no sort.
+const insertNeighbor = (neighbors, label) => {
+    let position = 0;
+    while (position < neighbors.length && neighbors[position] < label) {
+        position++;
+    }
+    neighbors.splice(position, 0, label);
+};
+
 export class Graph {
 
     #vertices = null;
@@ -53,11 +72,11 @@ export class Graph {
         if (vertexU === null || this.#findVertex(v) === null) {
             return false;
         }
-        const  neighbors = vertexU.neighbors;
-        if (neighbors.includes(v)) {
+        const neighbors = vertexU.neighbors;
+        if (hasNeighbor(neighbors, v)) {
             return true;
         }
-        neighbors.push(v);
+        insertNeighbor(neighbors, v);
         this.#edgeCount++;
         return true;
     }
@@ -72,19 +91,19 @@ export class Graph {
         if (vertexU === null) {
             return false;
         }
-        return vertexU.neighbors.includes(v);
+        return hasNeighbor(vertexU.neighbors, v);
     }
 
     /**
      * @param {number} u
-     * @returns {number[] | null} An independent sorted copy, or null if the vertex is absent.
+     * @returns {number[] | null} An independent ascending copy, or null if the vertex is absent.
      */
     getNeighbors(u) {
         const vertexU = this.#findVertex(u);
         if (vertexU === null) {
             return null;
         }
-        return [...vertexU.neighbors].sort((a, b) => a - b);
+        return [...vertexU.neighbors];
     }
 
     /** @returns {boolean} True if the graph has no vertices. */
