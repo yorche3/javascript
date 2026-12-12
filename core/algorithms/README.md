@@ -13,6 +13,7 @@ Los módulos de esta fase trabajan sobre `number[]`, que en JavaScript **es muta
 | [`naive_sort/`](naive_sort/) | [05_Naive_Sort](https://yorche3.github.io/programming_languages/core/algorithms/05_Naive_Sort/) | `npm test` + Jest | 3 | ✅ |
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `npm test` + Jest (ESM) | 4 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `npm test` + Jest (ESM) | 23 | ✅ |
+| [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `npm test` + Jest | 144 | ✅ |
 
 ---
 
@@ -58,6 +59,17 @@ algorithms/
     ├── test/
     │   └── data_structures_advanced.test.js  # 23 tests (TreeNode, BinaryTree, Graph)
     └── README.md
+
+└── efficient_sort/                  # 08_Efficient_Sort
+    ├── package.json
+    ├── package-lock.json
+    ├── jest.config.js
+    ├── .gitignore                   # node_modules/, coverage/
+    ├── src/
+    │   └── efficient_sort.js        # quickSort, mergeSort, heapSort, rbSort, RedBlackNode, RedBlackTree
+    ├── test/
+    │   └── efficient_sort.test.js   # 144 tests (algoritmo, propiedad, heap, árbol)
+    └── README.md
 ```
 
 ---
@@ -97,6 +109,11 @@ npm test
 
 # Data Structures Advanced Tests
 cd ../data_structures_advanced
+npm install
+npm test
+
+# Efficient Sort Tests
+cd ../efficient_sort
 npm install
 npm test
 ```
