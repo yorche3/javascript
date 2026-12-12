@@ -141,16 +141,27 @@ describe("heap", () => {
 
     test("siftDown repairs a root displaced inside the bound", () => {
         const arr = [1, 9, 8, 7, 6, 5];
-        siftDown(arr, 6, 0);
+        expect(siftDown(arr, 6, 0)).toBe(arr);
         expect(isMaxHeap(arr, 6)).toBe(true);
         expect([...arr].sort((a, b) => a - b)).toEqual([1, 5, 6, 7, 8, 9]);
+    });
+
+    test("heapBuild keeps the empty and singleton identity", () => {
+        const empty = [];
+        expect(heapBuild(empty)).toBe(empty);
+        expect(empty).toHaveLength(0);
+
+        const single = [7];
+        expect(heapBuild(single)).toBe(single);
+        expect(single).toEqual([7]);
     });
 
     test.each([
         ["negative root", [3, 2, 1], 3, -1],
         ["root equal to n", [3, 2, 1], 2, 2],
         ["n beyond length", [3, 2, 1], 4, 0],
-        ["negative n", [3, 2, 1], -1, 0]
+        ["negative n", [3, 2, 1], -1, 0],
+        ["zero n", [3, 2, 1], 0, 0]
     ])("siftDown returns absent without mutation for %s", (caseName, input, n, root) => {
         const arr = [...input];
         expect(siftDown(arr, n, root)).toBeNull();
@@ -246,5 +257,29 @@ describe("red-black tree", () => {
         expect(snapshot).not.toBeNull();
         expect(snapshot.key).toBe(2);
         expect(snapshot.count).toBe(3);
+    });
+
+    test("the tree surface keeps absence distinct from an empty tree", () => {
+        expect(rbInsert(absentInput, 5)).toBeNull();
+        expect(rbToSequence(absentInput)).toBeNull();
+        expect(rbSnapshot(absentInput)).toBeNull();
+
+        const empty = rbEmpty();
+        expect(empty).not.toBeNull();
+        expect(rbSnapshot(empty)).toBeNull();
+        expect(rbToSequence(empty)).toEqual([]);
+    });
+
+    test("a single insertion leaves a black leaf root with count one", () => {
+        const tree = rbEmpty();
+        expect(rbInsert(tree, 5)).toBe(tree);
+        const snapshot = rbSnapshot(tree);
+        expect(snapshot).not.toBeNull();
+        expect(snapshot.key).toBe(5);
+        expect(snapshot.count).toBe(1);
+        expect(snapshot.color).toBe("BLACK");
+        expect(snapshot.left).toBeNull();
+        expect(snapshot.right).toBeNull();
+        expect(rbToSequence(tree)).toEqual([5]);
     });
 });
